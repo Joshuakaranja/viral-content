@@ -1,0 +1,27 @@
+trends=[
+    {
+        "id":1,
+        "topic":"#nairobinights",
+        "platform":"tiktok",
+        "category":"comedy",
+        "region":"KE",
+        "score":87
+    },
+    {
+        "id":2,
+        "topic":"#nganyaawards",
+        "platform":"instagram",
+        "category":"Culture",
+        "region":"KE",
+        "score":92
+    },
+    {
+        "id":3,
+        "topic":"#streetfoods",
+        "platform":"tiktok",
+        "category":"Diet",
+        "region":"KE",
+        "score":81
+    }
+
+]
