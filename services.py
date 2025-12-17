@@ -1,5 +1,26 @@
 from data import trends
 
+def discover_trends(trends, platform=None, min_score=None, sort_by="score"):
+    results = trends
+
+    if platform:
+        results = [t for t in results if t["platform"].lower() == platform.lower()]
+
+    if min_score:
+        results = [t for t in results if t["score"] >= min_score]
+
+    if sort_by == "score":
+        results = sorted(results, key=lambda x: x["score"], reverse=True)
+
+    return results
+
+
+def paginate(items, page=1, limit=10):
+    start = (page - 1) * limit
+    end = start + limit
+    return items[start:end]
+
+
 def get_trend_by_id(trend_id):
     for trend in trends:
         if trend ["id"] == trend_id:
@@ -21,6 +42,8 @@ def get_growth_snapshot (trend):
 def generate_caption(trend):
     topic = trend["topic"]
     platform = trend ["platform"]   
+
+
 
     return(
         f"{topic} is trending on {platform}!"
